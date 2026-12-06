@@ -1,7 +1,7 @@
 {
  "dealers": {
   "Ferntree Gully": {
-   "scraped_at": "2026-12-06 22:38",
+   "scraped_at": "2026-12-06 11:39",
    "cars": [
     {
      "dealer": "Ferntree Gully",
@@ -66,15 +66,15 @@
    ]
   },
   "Ringwood": {
-   "scraped_at": "2026-12-06 22:38",
+   "scraped_at": "2026-12-06 11:39",
    "cars": []
   },
   "Berwick": {
-   "scraped_at": "2026-12-06 22:39",
+   "scraped_at": "2026-12-06 11:39",
    "cars": []
   },
   "Brighton": {
-   "scraped_at": "2026-12-06 22:39",
+   "scraped_at": "2026-12-06 11:39",
    "cars": []
   },
   "South Yarra": {
@@ -215,7 +215,7 @@
    ]
   },
   "Sunbury": {
-   "scraped_at": "2026-12-06 22:39",
+   "scraped_at": "2026-12-06 11:39",
    "cars": [
     {
      "dealer": "Sunbury",
@@ -316,7 +316,7 @@
    ]
   },
   "Chadstone": {
-   "scraped_at": "2026-12-06 22:39",
+   "scraped_at": "2026-12-06 11:39",
    "cars": [
     {
      "dealer": "Chadstone",
@@ -345,7 +345,7 @@
    ]
   },
   "Cranbourne": {
-   "scraped_at": "2026-12-06 22:39",
+   "scraped_at": "2026-12-06 11:39",
    "cars": [
     {
      "dealer": "Cranbourne",
@@ -458,7 +458,7 @@
    ]
   },
   "Doncaster": {
-   "scraped_at": "2026-12-06 22:39",
+   "scraped_at": "2026-12-06 11:39",
    "cars": [
     {
      "dealer": "Doncaster",
@@ -504,11 +504,11 @@
    ]
   },
   "Werribee": {
-   "scraped_at": "2026-12-06 22:39",
+   "scraped_at": "2026-12-06 11:40",
    "cars": []
   },
   "Geelong": {
-   "scraped_at": "2026-12-06 22:39",
+   "scraped_at": "2026-12-06 11:40",
    "cars": [
     {
      "dealer": "Geelong",
@@ -525,7 +525,7 @@
    ]
   },
   "Epping": {
-   "scraped_at": "2026-12-06 22:39",
+   "scraped_at": "2026-12-06 11:40",
    "cars": [
     {
      "dealer": "Epping",
@@ -542,7 +542,7 @@
    ]
   },
   "Burwood": {
-   "scraped_at": "2026-12-06 22:39",
+   "scraped_at": "2026-12-06 11:40",
    "cars": [
     {
      "dealer": "Burwood",
@@ -619,7 +619,7 @@
    ]
   },
   "Lilydale": {
-   "scraped_at": "2026-12-06 22:39",
+   "scraped_at": "2026-12-06 11:40",
    "cars": [
     {
      "dealer": "Lilydale",
@@ -708,7 +708,7 @@
    ]
   },
   "Frankston": {
-   "scraped_at": "2026-12-06 22:39",
+   "scraped_at": "2026-12-06 11:40",
    "cars": [
     {
      "dealer": "Frankston",
@@ -749,20 +749,8 @@
    ]
   },
   "Essendon": {
-   "scraped_at": "2026-12-06 22:39",
+   "scraped_at": "2026-12-06 11:40",
    "cars": [
-    {
-     "dealer": "Essendon",
-     "stock": "G329215",
-     "ext": "Alpine White",
-     "int": null,
-     "km": "2,129",
-     "price": "$43,990",
-     "was": null,
-     "price_txt": "Enquire",
-     "url": "https://www.geelyessendon.com.au/demo-car/geely/starray-em-i/g329215/",
-     "img": null
-    },
     {
      "dealer": "Essendon",
      "stock": "G328736",
@@ -774,11 +762,23 @@
      "price_txt": "Enquire",
      "url": "https://www.geelyessendon.com.au/demo-car/geely/starray-em-i/g328736/",
      "img": null
+    },
+    {
+     "dealer": "Essendon",
+     "stock": "G329215",
+     "ext": "Alpine White",
+     "int": null,
+     "km": "2,129",
+     "price": "$43,990",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelyessendon.com.au/demo-car/geely/starray-em-i/g329215/",
+     "img": null
     }
    ]
   },
   "Preston": {
-   "scraped_at": "2026-12-06 22:39",
+   "scraped_at": "2026-12-06 11:40",
    "cars": [
     {
      "dealer": "Preston",
@@ -831,7 +831,7 @@
    ]
   },
   "Deer Park": {
-   "scraped_at": "2026-12-06 22:39",
+   "scraped_at": "2026-12-06 11:40",
    "cars": [
     {
      "dealer": "Deer Park",
