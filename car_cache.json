@@ -1,0 +1,863 @@
+{
+ "dealers": {
+  "Ferntree Gully": {
+   "scraped_at": "2026-12-06 22:38",
+   "cars": [
+    {
+     "dealer": "Ferntree Gully",
+     "stock": "G100751",
+     "ext": "Green",
+     "int": "Ebony Black",
+     "km": "1,500",
+     "price": "$43,490",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelyferntreegully.com.au/cars/demo-green-2026-geely-starray-em-i-g100751",
+     "img": "https://edge.dealerstudio.com.au/photo/64069067/photo/medium-fe74574ca938fe72336572ed139c98d7.jpg"
+    },
+    {
+     "dealer": "Ferntree Gully",
+     "stock": "G100992",
+     "ext": "Grey",
+     "int": "Ivory White",
+     "km": "1,500",
+     "price": "$42,990",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelyferntreegully.com.au/cars/demo-grey-2026-geely-starray-em-i-g100992",
+     "img": "https://edge.dealerstudio.com.au/photo/73850384/photo/medium-eeaed951496b24f322e2aa3cc039a3da.jpg"
+    },
+    {
+     "dealer": "Ferntree Gully",
+     "stock": "G100881",
+     "ext": "Blue",
+     "int": "Ebony Black",
+     "km": "1,500",
+     "price": "$43,490",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelyferntreegully.com.au/cars/demo-blue-2026-geely-starray-em-i-g100881",
+     "img": "https://edge.dealerstudio.com.au/photo/74567533/photo/medium-6cf53866551d147e1d460b90e4927b40.jpg"
+    },
+    {
+     "dealer": "Ferntree Gully",
+     "stock": "G100976",
+     "ext": "Green",
+     "int": "Ebony Black",
+     "km": "12",
+     "price": "$42,990",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelyferntreegully.com.au/cars/demo-green-2026-geely-starray-em-i-g100976",
+     "img": "https://edge.dealerstudio.com.au/photo/73848911/photo/medium-31924d7a553c11e51a4ccbcbe054a08e.jpg"
+    },
+    {
+     "dealer": "Ferntree Gully",
+     "stock": "G100720",
+     "ext": "Blue",
+     "int": "Ivory White",
+     "km": "1,500",
+     "price": "$43,888",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelyferntreegully.com.au/cars/demo-blue-2026-geely-starray-em-i-g100720",
+     "img": "https://edge.dealerstudio.com.au/photo/73849393/photo/medium-a664645da82519fdc4ecdcd5b5774183.jpg"
+    }
+   ]
+  },
+  "Ringwood": {
+   "scraped_at": "2026-12-06 22:38",
+   "cars": []
+  },
+  "Berwick": {
+   "scraped_at": "2026-12-06 22:39",
+   "cars": []
+  },
+  "Brighton": {
+   "scraped_at": "2026-12-06 22:39",
+   "cars": []
+  },
+  "South Yarra": {
+   "scraped_at": "2026-12-06 22:39",
+   "cars": [
+    {
+     "dealer": "South Yarra",
+     "stock": "L42",
+     "ext": "Polar Black",
+     "int": "Ebony Black",
+     "km": null,
+     "price": null,
+     "was": null,
+     "price_txt": "Call for price",
+     "url": "https://geelysouthyarra.com.au/l42-1944181-geely-starrayemi-2026/",
+     "img": "https://resource.digitaldealer.com.au/image/8912750706a0d4f51efc15606769548_1600_0-c-dd.jpg"
+    },
+    {
+     "dealer": "South Yarra",
+     "stock": "L41",
+     "ext": "Alpine White",
+     "int": "Ebony Black",
+     "km": null,
+     "price": null,
+     "was": null,
+     "price_txt": "Call for price",
+     "url": "https://geelysouthyarra.com.au/l41-1944180-geely-starrayemi-2026/",
+     "img": "https://resource.digitaldealer.com.au/image/11801146086a0d4d1dbe74d485276752_1600_0-c-dd.jpg"
+    },
+    {
+     "dealer": "South Yarra",
+     "stock": "L40",
+     "ext": "Cloudveil Silver",
+     "int": "Ebony Black",
+     "km": null,
+     "price": null,
+     "was": null,
+     "price_txt": "Call for price",
+     "url": "https://geelysouthyarra.com.au/l40-1944179-geely-starrayemi-2026/",
+     "img": "https://resource.digitaldealer.com.au/image/21129711156a0d52697b1db238439994_1600_0-c-dd.jpg"
+    },
+    {
+     "dealer": "South Yarra",
+     "stock": "L39",
+     "ext": "Cloudveil Silver",
+     "int": "Ebony Black",
+     "km": null,
+     "price": null,
+     "was": null,
+     "price_txt": "Call for price",
+     "url": "https://geelysouthyarra.com.au/l39-1944178-geely-starrayemi-2026/",
+     "img": "https://resource.digitaldealer.com.au/image/21129711156a0d52697b1db238439994_1600_0-c-dd.jpg"
+    },
+    {
+     "dealer": "South Yarra",
+     "stock": "L38",
+     "ext": "Jungle Green",
+     "int": "Ebony Black",
+     "km": null,
+     "price": null,
+     "was": null,
+     "price_txt": "Call for price",
+     "url": "https://geelysouthyarra.com.au/l38-1944177-geely-starrayemi-2026/",
+     "img": "https://resource.digitaldealer.com.au/image/3161481896a0d504d2fa7c269909313_1600_0-c-dd.jpg"
+    },
+    {
+     "dealer": "South Yarra",
+     "stock": "L36",
+     "ext": "Glacier Blue",
+     "int": "Ebony Black",
+     "km": null,
+     "price": null,
+     "was": null,
+     "price_txt": "Call for price",
+     "url": "https://geelysouthyarra.com.au/l36-1944175-geely-starrayemi-2026/",
+     "img": "https://resource.digitaldealer.com.au/image/21250299626a0d51447a92e183509202_1600_0-c-dd.jpg"
+    },
+    {
+     "dealer": "South Yarra",
+     "stock": "L30",
+     "ext": "Volcanic Grey",
+     "int": "Ivory White",
+     "km": null,
+     "price": null,
+     "was": null,
+     "price_txt": "Call for price",
+     "url": "https://geelysouthyarra.com.au/l30-1944172-geely-starrayemi-2026/",
+     "img": "https://resource.digitaldealer.com.au/image/1528429436a0d5196ac5c9065920546_1600_0-c-dd.jpg"
+    },
+    {
+     "dealer": "South Yarra",
+     "stock": "L26",
+     "ext": "Volcanic Grey",
+     "int": "Ivory White",
+     "km": null,
+     "price": null,
+     "was": null,
+     "price_txt": "Call for price",
+     "url": "https://geelysouthyarra.com.au/l26-1944170-geely-starrayemi-2026/",
+     "img": "https://resource.digitaldealer.com.au/image/1528429436a0d5196ac5c9065920546_1600_0-c-dd.jpg"
+    },
+    {
+     "dealer": "South Yarra",
+     "stock": "L25",
+     "ext": "Volcanic Grey",
+     "int": "Ivory White",
+     "km": null,
+     "price": null,
+     "was": null,
+     "price_txt": "Call for price",
+     "url": "https://geelysouthyarra.com.au/l25-1944169-geely-starrayemi-2026/",
+     "img": "https://resource.digitaldealer.com.au/image/1528429436a0d5196ac5c9065920546_1600_0-c-dd.jpg"
+    },
+    {
+     "dealer": "South Yarra",
+     "stock": "L24",
+     "ext": "Volcanic Grey",
+     "int": "Ivory White",
+     "km": null,
+     "price": null,
+     "was": null,
+     "price_txt": "Call for price",
+     "url": "https://geelysouthyarra.com.au/l24-1944168-geely-starrayemi-2026/",
+     "img": "https://resource.digitaldealer.com.au/image/1528429436a0d5196ac5c9065920546_1600_0-c-dd.jpg"
+    },
+    {
+     "dealer": "South Yarra",
+     "stock": "L15",
+     "ext": "Jungle Green",
+     "int": "Ebony Black",
+     "km": null,
+     "price": null,
+     "was": null,
+     "price_txt": "Call for price",
+     "url": "https://geelysouthyarra.com.au/l15-1944162-geely-starrayemi-2026/",
+     "img": "https://resource.digitaldealer.com.au/image/3161481896a0d504d2fa7c269909313_1600_0-c-dd.jpg"
+    }
+   ]
+  },
+  "Sunbury": {
+   "scraped_at": "2026-12-06 22:39",
+   "cars": [
+    {
+     "dealer": "Sunbury",
+     "stock": "6001205",
+     "ext": "Glacier Blue",
+     "int": "Ivory White",
+     "km": "2,510",
+     "price": "$42,490",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelysunbury.com.au/cars/demo-glacier-blue-2026-geely-starray-em-i-6001205",
+     "img": "https://edge.dealerstudio.com.au/photo/65934656/photo/medium-046c66a68e4ef3d3ef73b7a7e29a736f.jpg"
+    },
+    {
+     "dealer": "Sunbury",
+     "stock": "6001517",
+     "ext": "Glacier Blue",
+     "int": "Ebony Black",
+     "km": "10",
+     "price": "$42,880",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelysunbury.com.au/cars/demo-glacier-blue-2026-geely-starray-em-i-6001517",
+     "img": "https://edge.dealerstudio.com.au/photo/75124172/photo/medium-b2f378454007035422bd00731c00f233.jpg"
+    },
+    {
+     "dealer": "Sunbury",
+     "stock": "6001582",
+     "ext": "Jungle Green",
+     "int": "Ivory White",
+     "km": "6",
+     "price": "$44,990",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelysunbury.com.au/cars/demo-jungle-green-2026-geely-starray-em-i-6001582",
+     "img": "https://edge.dealerstudio.com.au/c8ff0244bcadbe01355ebacb20997e72.jpg"
+    },
+    {
+     "dealer": "Sunbury",
+     "stock": "6001567",
+     "ext": "Jungle Green",
+     "int": "Ebony Black",
+     "km": "6",
+     "price": "$43,500",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelysunbury.com.au/cars/demo-jungle-green-2026-geely-starray-em-i-6001567",
+     "img": "https://edge.dealerstudio.com.au/photo/74538409/photo/medium-21fa171c438afd4fb8efe25027c668d7.jpg"
+    },
+    {
+     "dealer": "Sunbury",
+     "stock": "6001572",
+     "ext": "Alpine White",
+     "int": "Ebony Black",
+     "km": "6",
+     "price": "$43,500",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelysunbury.com.au/cars/demo-alpine-white-2026-geely-starray-em-i-6001572",
+     "img": "https://edge.dealerstudio.com.au/photo/74473749/photo/medium-de9ddecd3ff709bcb088f304a977c995.jpg"
+    },
+    {
+     "dealer": "Sunbury",
+     "stock": "6001570",
+     "ext": "Alpine White",
+     "int": "Ebony Black",
+     "km": "6",
+     "price": "$44,990",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelysunbury.com.au/cars/demo-alpine-white-2026-geely-starray-em-i-6001570",
+     "img": "https://edge.dealerstudio.com.au/photo/74473754/photo/medium-664b457821b3cf378a49be11cfa4aa2e.jpg"
+    },
+    {
+     "dealer": "Sunbury",
+     "stock": "6001568",
+     "ext": "Glacier Blue",
+     "int": "Ebony Black",
+     "km": "6",
+     "price": "$44,990",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelysunbury.com.au/cars/demo-glacier-blue-2026-geely-starray-em-i-6001568",
+     "img": "https://edge.dealerstudio.com.au/photo/74473750/photo/medium-7c4d27357774ea35813a0a15f12697f0.jpg"
+    },
+    {
+     "dealer": "Sunbury",
+     "stock": "6001566",
+     "ext": "Jungle Green",
+     "int": "Ebony Black",
+     "km": "6",
+     "price": "$44,990",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelysunbury.com.au/cars/demo-jungle-green-2026-geely-starray-em-i-6001566",
+     "img": "https://edge.dealerstudio.com.au/photo/74538397/photo/medium-8cffbd6eb6bcea27b3169edd457b989e.jpg"
+    }
+   ]
+  },
+  "Chadstone": {
+   "scraped_at": "2026-12-06 22:39",
+   "cars": [
+    {
+     "dealer": "Chadstone",
+     "stock": "E1809",
+     "ext": "Volcano Grey",
+     "int": "Ebony Black",
+     "km": "0",
+     "price": "$45,826",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelychadstone.com.au/cars/demo-volcano-grey-2026-geely-starray-em-i-e1809",
+     "img": "https://edge.dealerstudio.com.au/photo/67560785/photo/medium-f1694c1a30e9d9e1a6cedb4ee2c419d9.jpg"
+    },
+    {
+     "dealer": "Chadstone",
+     "stock": "E1808",
+     "ext": "Cloudveil Silver",
+     "int": "Ebony Black",
+     "km": "18",
+     "price": null,
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelychadstone.com.au/cars/demo-cloudveil-silver-2026-geely-starray-em-i-e1808",
+     "img": "https://edge.dealerstudio.com.au/photo/71599012/photo/medium-df623328ea694c85545868a72a845367.jpg"
+    }
+   ]
+  },
+  "Cranbourne": {
+   "scraped_at": "2026-12-06 22:39",
+   "cars": [
+    {
+     "dealer": "Cranbourne",
+     "stock": "E303252",
+     "ext": "Volcanic Grey",
+     "int": "Ivory White",
+     "km": "5,100",
+     "price": "$39,990",
+     "was": "$41,480",
+     "price_txt": "Enquire",
+     "url": "https://www.geelycranbourne.com.au/cars/demo-volcanic-grey-2026-geely-starray-em-i-e303252",
+     "img": "https://edge.dealerstudio.com.au/photo/59202821/photo/medium-0f7d73cb7d143019bea9d47f0e64348e.jpg"
+    },
+    {
+     "dealer": "Cranbourne",
+     "stock": "E309569",
+     "ext": "Cloudveil Silver",
+     "int": "Ivory White",
+     "km": "2,010",
+     "price": "$41,950",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelycranbourne.com.au/cars/demo-cloudveil-silver-2026-geely-starray-em-i-e309569",
+     "img": "https://edge.dealerstudio.com.au/photo/65470617/photo/medium-fe7efd1cd373489376b17e3e89ecc7de.jpg"
+    },
+    {
+     "dealer": "Cranbourne",
+     "stock": "E316899",
+     "ext": "Arctic White",
+     "int": "Ebony Black",
+     "km": "2,033",
+     "price": "$41,950",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelycranbourne.com.au/cars/demo-arctic-white-2026-geely-starray-em-i-e316899",
+     "img": "https://edge.dealerstudio.com.au/photo/70352369/photo/medium-bf9c84f3b7df1b60239f94294d7bd013.jpg"
+    },
+    {
+     "dealer": "Cranbourne",
+     "stock": "E316930",
+     "ext": "Arctic White",
+     "int": "Ivory White",
+     "km": "2,033",
+     "price": "$43,490",
+     "was": "$45,170",
+     "price_txt": "Enquire",
+     "url": "https://www.geelycranbourne.com.au/cars/demo-arctic-white-2026-geely-starray-em-i-e316930",
+     "img": "https://edge.dealerstudio.com.au/photo/73021579/photo/medium-fca69ecc3f3b3ecd6f34221a6b476bda.jpg"
+    },
+    {
+     "dealer": "Cranbourne",
+     "stock": "E328401",
+     "ext": "Jungle Green",
+     "int": "Ivory White",
+     "km": "2,058",
+     "price": "$45,795",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelycranbourne.com.au/cars/demo-jungle-green-2026-geely-starray-em-i-e328401",
+     "img": "https://edge.dealerstudio.com.au/photo/75120747/photo/medium-55effba1ee88547f58120339aec76796.png"
+    },
+    {
+     "dealer": "Cranbourne",
+     "stock": "E324153",
+     "ext": "Shadow Black",
+     "int": "Ebony Black",
+     "km": "2,055",
+     "price": "$43,380",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelycranbourne.com.au/cars/demo-shadow-black-2026-geely-starray-em-i-e324153",
+     "img": "https://edge.dealerstudio.com.au/photo/52171681/photo/medium-7f8bc99e57fed7bdeb82984c41eb3f10.jpg"
+    },
+    {
+     "dealer": "Cranbourne",
+     "stock": "E304289",
+     "ext": "Glacier Blue",
+     "int": "Ebony Black",
+     "km": "2,780",
+     "price": "$41,800",
+     "was": "$44,690",
+     "price_txt": "Enquire",
+     "url": "https://www.geelycranbourne.com.au/cars/demo-glacier-blue-2026-geely-starray-em-i-e304289",
+     "img": "https://edge.dealerstudio.com.au/photo/59202958/photo/medium-330731db4fda91a522f4f5f9ea48ec20.jpg"
+    },
+    {
+     "dealer": "Cranbourne",
+     "stock": "E304387",
+     "ext": "Jungle Green",
+     "int": "Ivory White",
+     "km": "2,010",
+     "price": "$40,777",
+     "was": "$42,985",
+     "price_txt": "Enquire",
+     "url": "https://www.geelycranbourne.com.au/cars/demo-jungle-green-2026-geely-starray-em-i-e304387",
+     "img": "https://edge.dealerstudio.com.au/photo/57986400/photo/medium-f4918d5fb1f0f609ec83f2c32929f7b8.jpg"
+    },
+    {
+     "dealer": "Cranbourne",
+     "stock": "E303022",
+     "ext": "Jungle Green",
+     "int": "Ivory White",
+     "km": "2,022",
+     "price": "$40,750",
+     "was": "$42,950",
+     "price_txt": "Enquire",
+     "url": "https://www.geelycranbourne.com.au/cars/demo-jungle-green-2026-geely-starray-em-i-e303022",
+     "img": "https://edge.dealerstudio.com.au/photo/54444172/photo/medium-8eb6f86713e6aec3e7ac1f2dcf3734e7.jpg"
+    }
+   ]
+  },
+  "Doncaster": {
+   "scraped_at": "2026-12-06 22:39",
+   "cars": [
+    {
+     "dealer": "Doncaster",
+     "stock": "600689",
+     "ext": "Glacier Blue",
+     "int": "Ivory White",
+     "km": "2,214",
+     "price": "$41,490",
+     "was": "$45,607",
+     "price_txt": "Enquire",
+     "url": "https://www.geelydoncaster.com.au/cars/demo-glacier-blue-2026-geely-starray-em-i-600689",
+     "img": "https://edge.dealerstudio.com.au/photo/66852998/photo/medium-e3444bd7b5e38f60ab60b6c2287b4ba1.jpg"
+    },
+    {
+     "dealer": "Doncaster",
+     "stock": "600227",
+     "ext": "Glacier Blue",
+     "int": "Ivory White",
+     "km": "2,011",
+     "price": "$41,490",
+     "was": "$45,607",
+     "price_txt": "Enquire",
+     "url": "https://www.geelydoncaster.com.au/cars/demo-glacier-blue-2026-geely-starray-em-i-600227",
+     "img": "https://edge.dealerstudio.com.au/photo/66843552/photo/medium-ae9e6b9a5df9455216c4c034a2dd88cf.jpg"
+    }
+   ]
+  },
+  "Footscray": {
+   "scraped_at": "2026-12-06 22:39",
+   "cars": [
+    {
+     "dealer": "Footscray",
+     "stock": "E1266",
+     "ext": "Alpine White",
+     "int": "Ebony Black",
+     "km": "1,487",
+     "price": "$42,500",
+     "was": null,
+     "price_txt": null,
+     "url": "https://geelyfootscray.com.au/e1266-1894354-geely-starrayemi-2026/",
+     "img": "https://resource.digitaldealer.com.au/image/13375650846b123d00e3bd8599201609_1600_0-c.jpg"
+    }
+   ]
+  },
+  "Werribee": {
+   "scraped_at": "2026-12-06 22:39",
+   "cars": []
+  },
+  "Geelong": {
+   "scraped_at": "2026-12-06 22:39",
+   "cars": [
+    {
+     "dealer": "Geelong",
+     "stock": "316901",
+     "ext": "White",
+     "int": "Ebony Black",
+     "km": "215",
+     "price": "$45,300",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelygeelong.com.au/cars/demo-white-2026-geely-starray-em-i-316901",
+     "img": "https://edge.dealerstudio.com.au/photo/74593958/photo/medium-0434f158dfc0d418d6dfd6da1cfbe189.jpg"
+    }
+   ]
+  },
+  "Epping": {
+   "scraped_at": "2026-12-06 22:39",
+   "cars": [
+    {
+     "dealer": "Epping",
+     "stock": "C22534",
+     "ext": "Blue",
+     "int": "Ivory White",
+     "km": "1,304",
+     "price": "$43,888",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelyepping.com.au/cars/demo-blue-2026-geely-starray-em-i-c22534",
+     "img": "https://edge.dealerstudio.com.au/photo/74579075/photo/medium-1401fe697376bdf9de48ff8565a04282.jpg"
+    }
+   ]
+  },
+  "Burwood": {
+   "scraped_at": "2026-12-06 22:39",
+   "cars": [
+    {
+     "dealer": "Burwood",
+     "stock": "Y1245",
+     "ext": "Green",
+     "int": "Ivory White",
+     "km": "1,879",
+     "price": "$44,857",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelyburwood.com.au/cars/demo-green-2026-geely-starray-em-i-y1245",
+     "img": "https://edge.dealerstudio.com.au/photo/64015338/photo/medium-1b4b2c7c3fef68eeb8099cba08c103ff.jpg"
+    },
+    {
+     "dealer": "Burwood",
+     "stock": "Y1258",
+     "ext": "Green",
+     "int": "Ivory White",
+     "km": "1,874",
+     "price": "$44,857",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelyburwood.com.au/cars/demo-green-2026-geely-starray-em-i-y1258",
+     "img": "https://edge.dealerstudio.com.au/photo/64015136/photo/medium-ecc73f1b56df10318c635005e019aaa0.jpg"
+    },
+    {
+     "dealer": "Burwood",
+     "stock": "Y1098",
+     "ext": "Grey",
+     "int": "Ivory White",
+     "km": "5,300",
+     "price": "$44,287",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelyburwood.com.au/cars/demo-grey-2026-geely-starray-em-i-y1098",
+     "img": "https://edge.dealerstudio.com.au/photo/75188964/photo/medium-980945de626de96c6f8e86025de05e84.jpg"
+    },
+    {
+     "dealer": "Burwood",
+     "stock": "Y1105",
+     "ext": "Blue",
+     "int": "Ivory White",
+     "km": "1,965",
+     "price": "$44,857",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelyburwood.com.au/cars/demo-blue-2026-geely-starray-em-i-y1105",
+     "img": "https://edge.dealerstudio.com.au/photo/75255051/photo/medium-92507bc0d834012975a99f6821a6e187.jpg"
+    },
+    {
+     "dealer": "Burwood",
+     "stock": "Y1171",
+     "ext": "Black",
+     "int": "Ivory White",
+     "km": "1,629",
+     "price": "$40,888",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelyburwood.com.au/cars/demo-black-2026-geely-starray-em-i-y1171",
+     "img": "https://edge.dealerstudio.com.au/photo/75200605/photo/medium-813cd91541de514762cc653c3fda02c6.jpg"
+    },
+    {
+     "dealer": "Burwood",
+     "stock": "Y1252",
+     "ext": "Blue",
+     "int": "Ebony Black",
+     "km": "1,697",
+     "price": "$44,857",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelyburwood.com.au/cars/demo-blue-2026-geely-starray-em-i-y1252",
+     "img": "https://edge.dealerstudio.com.au/photo/64015156/photo/medium-3bd76dbc14f3c2d2c053610a7b88f53e.jpg"
+    }
+   ]
+  },
+  "Lilydale": {
+   "scraped_at": "2026-12-06 22:39",
+   "cars": [
+    {
+     "dealer": "Lilydale",
+     "stock": "GL1010",
+     "ext": "Grey",
+     "int": "Ivory White",
+     "km": "10",
+     "price": "$40,898",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelylilydale.com.au/cars/demo-grey-2026-geely-starray-em-i-gl1010",
+     "img": "https://edge.dealerstudio.com.au/photo/65926550/photo/medium-adaae776e658c9bc687aa004aa1d0c1a.jpg"
+    },
+    {
+     "dealer": "Lilydale",
+     "stock": "GL1013",
+     "ext": "Black",
+     "int": "Ivory White",
+     "km": "2,378",
+     "price": "$42,788",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelylilydale.com.au/cars/demo-black-2026-geely-starray-em-i-gl1013",
+     "img": "https://edge.dealerstudio.com.au/photo/65871713/photo/medium-80f7b8ddbead72234e4b5bba2f71f5f3.jpg"
+    },
+    {
+     "dealer": "Lilydale",
+     "stock": "GL1103",
+     "ext": "White",
+     "int": "Ivory White",
+     "km": "1,550",
+     "price": "$43,788",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelylilydale.com.au/cars/demo-white-2026-geely-starray-em-i-gl1103",
+     "img": "https://edge.dealerstudio.com.au/photo/66186267/photo/medium-ad6be66f176c07753061988306afc491.jpg"
+    },
+    {
+     "dealer": "Lilydale",
+     "stock": "GL1044",
+     "ext": "Silver",
+     "int": "Ebony Black",
+     "km": "1,302",
+     "price": "$45,788",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelylilydale.com.au/cars/demo-silver-2026-geely-starray-em-i-gl1044",
+     "img": "https://edge.dealerstudio.com.au/photo/66573632/photo/medium-2e4d3586909ff2b8e491bc67fb4242a4.jpg"
+    },
+    {
+     "dealer": "Lilydale",
+     "stock": "GL1109",
+     "ext": "White",
+     "int": "Ebony Black",
+     "km": "1,145",
+     "price": "$43,788",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelylilydale.com.au/cars/demo-white-2026-geely-starray-em-i-gl1109",
+     "img": "https://edge.dealerstudio.com.au/photo/66584848/photo/medium-2a9a9d697da649ee447065895d7b8973.jpg"
+    },
+    {
+     "dealer": "Lilydale",
+     "stock": "GL1098",
+     "ext": "Grey",
+     "int": "Ivory White",
+     "km": "1,354",
+     "price": "$43,788",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelylilydale.com.au/cars/demo-grey-2026-geely-starray-em-i-gl1098",
+     "img": "https://edge.dealerstudio.com.au/photo/66780396/photo/medium-2cb0c54c278440af7c0226f0d02f64f6.jpg"
+    },
+    {
+     "dealer": "Lilydale",
+     "stock": "GL1001",
+     "ext": "Blue",
+     "int": "Ebony Black",
+     "km": "5,855",
+     "price": "$40,990",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelylilydale.com.au/cars/demo-blue-2026-geely-starray-em-i-gl1001",
+     "img": "https://edge.dealerstudio.com.au/photo/65873035/photo/medium-672e5a57d89eeb98ab76c2690e085865.jpg"
+    }
+   ]
+  },
+  "Frankston": {
+   "scraped_at": "2026-12-06 22:39",
+   "cars": [
+    {
+     "dealer": "Frankston",
+     "stock": "G307457",
+     "ext": "Volcanic Grey",
+     "int": "Ivory White",
+     "km": "1,010",
+     "price": "$44,888",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://geelyfrankston.com.au/cars/demo-volcanic-grey-2026-geely-starray-em-i-g307457",
+     "img": "https://edge.dealerstudio.com.au/photo/67777755/photo/medium-dd7914a673c9bb1b03eeaa08ddef593f.jpg"
+    },
+    {
+     "dealer": "Frankston",
+     "stock": "G304473",
+     "ext": "Jungle Green",
+     "int": "Ivory White",
+     "km": "10",
+     "price": "$44,888",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://geelyfrankston.com.au/cars/demo-jungle-green-2026-geely-starray-em-i-g304473",
+     "img": "https://edge.dealerstudio.com.au/photo/75120747/photo/medium-55effba1ee88547f58120339aec76796.png"
+    },
+    {
+     "dealer": "Frankston",
+     "stock": "G316518",
+     "ext": "Cloudveil Silver",
+     "int": "Ebony Black",
+     "km": "10",
+     "price": "$44,888",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://geelyfrankston.com.au/cars/demo-cloudveil-silver-2026-geely-starray-em-i-g316518",
+     "img": "https://edge.dealerstudio.com.au/photo/75120855/photo/medium-e70722ce0505e29805ab84056720fa24.png"
+    }
+   ]
+  },
+  "Essendon": {
+   "scraped_at": "2026-12-06 22:39",
+   "cars": [
+    {
+     "dealer": "Essendon",
+     "stock": "G329215",
+     "ext": "Alpine White",
+     "int": null,
+     "km": "2,129",
+     "price": "$43,990",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelyessendon.com.au/demo-car/geely/starray-em-i/g329215/",
+     "img": null
+    },
+    {
+     "dealer": "Essendon",
+     "stock": "G328736",
+     "ext": "Alpine White",
+     "int": null,
+     "km": "2,218",
+     "price": "$43,990",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelyessendon.com.au/demo-car/geely/starray-em-i/g328736/",
+     "img": null
+    }
+   ]
+  },
+  "Preston": {
+   "scraped_at": "2026-12-06 22:39",
+   "cars": [
+    {
+     "dealer": "Preston",
+     "stock": "302172",
+     "ext": "Volcanic Grey",
+     "int": "Ivory White",
+     "km": "4,852",
+     "price": "$39,980",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.ralphdsilvageely.com.au/demo-cars/for-sale/geely/starray-em-i/2026/inspire-extended-range/p145-my27/4079281/",
+     "img": "https://cdn.images.stock.i-motor.net.au/vehicles/medium/4079281-302172-fc641eb7-d38a-5deb-be4c-df1c45f6bffd.jpg"
+    },
+    {
+     "dealer": "Preston",
+     "stock": "307825",
+     "ext": "Glacier Blue",
+     "int": "Ebony Black",
+     "km": "4,980",
+     "price": "$41,689",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.ralphdsilvageely.com.au/demo-cars/for-sale/geely/starray-em-i/2026/inspire-extended-range/p145-my27/4107345/",
+     "img": "https://cdn.images.stock.i-motor.net.au/vehicles/medium/4107345-307825-8166652c-aca8-5315-9eab-98df6419dfc4.jpg"
+    },
+    {
+     "dealer": "Preston",
+     "stock": "307745",
+     "ext": "Cloudveil Silver",
+     "int": "Ebony Black",
+     "km": "4,466",
+     "price": "$39,990",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.ralphdsilvageely.com.au/demo-cars/for-sale/geely/starray-em-i/2026/inspire-extended-range/p145-my27/4107346/",
+     "img": "https://cdn.images.stock.i-motor.net.au/vehicles/medium/4107346-307745-ee447f47-f755-5a29-a40c-2de82ea46c20.jpg"
+    },
+    {
+     "dealer": "Preston",
+     "stock": "304425",
+     "ext": "Cloudveil Silver",
+     "int": "Ivory White",
+     "km": "4,466",
+     "price": "$39,980",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.ralphdsilvageely.com.au/demo-cars/for-sale/geely/starray-em-i/2026/inspire-extended-range/p145-my27/4107348/",
+     "img": "https://cdn.images.stock.i-motor.net.au/vehicles/medium/4107348-304425-73fda7e0-7402-54ad-9887-796d65ee7f39.jpg"
+    }
+   ]
+  },
+  "Deer Park": {
+   "scraped_at": "2026-12-06 22:39",
+   "cars": [
+    {
+     "dealer": "Deer Park",
+     "stock": "A302338",
+     "ext": "Cloudveil Silver",
+     "int": "Ivory White",
+     "km": "10",
+     "price": "$43,260",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelydeerpark.com.au/demo-cars/for-sale/geely/starray-em-i/2026/inspire-extended-range/p145-my27/3966002/",
+     "img": null
+    },
+    {
+     "dealer": "Deer Park",
+     "stock": "A307792",
+     "ext": "Glacier Blue",
+     "int": "Ivory White",
+     "km": "17",
+     "price": "$43,260",
+     "was": null,
+     "price_txt": "Enquire",
+     "url": "https://www.geelydeerpark.com.au/demo-cars/for-sale/geely/starray-em-i/2026/inspire-extended-range/p145-my27/4065433/",
+     "img": "https://cdn.images.stock.i-motor.net.au/vehicles/medium/4065433_A307792_1_5f065a52aec421c8.jpg"
+    }
+   ]
+  }
+ }
+}

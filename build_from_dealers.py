@@ -27,6 +27,7 @@ Only the Python standard library is used.
 import argparse
 import concurrent.futures as cf
 import json
+import os
 import re
 import sys
 import time
@@ -318,12 +319,16 @@ def scrape_dd(name, url):
     cars = []
     seen_stocks = set()
     page_url = url
+    pages_fetched = 0
     for _ in range(10):  # pagination guard
         try:
             html = fetch(page_url)
         except RuntimeError as e:
             print(f"  ! {name}: {e}", file=sys.stderr)
-            break
+            if pages_fetched == 0:
+                raise  # never got a single page -> let main() fall back to cache
+            break  # later pages failed; keep what we have
+        pages_fetched += 1
         for card in html.split('<div class="stock-item stockListItem')[1:]:
             model_m = re.search(r'data-stockmodel="([^"]+)"', card)
             if not model_m or "starray" not in model_m.group(1).lower():
@@ -557,7 +562,7 @@ def render_row(car):
     )
 
 
-def build_html(cars, empty_dealers):
+def build_html(cars, empty_dealers, stale=None):
     n_dealers = len({c["dealer"] for c in cars})
     rows = "\n".join(render_row(c) for c in cars)
     note_bits = [
@@ -565,6 +570,11 @@ def build_html(cars, empty_dealers):
         "&ldquo;&mdash;&rdquo; = not published on the listing.",
         "Vehicles marked sold on dealer sites are excluded.",
     ]
+    if stale:
+        parts = [f"{n} (last scraped {d})" for n, d in stale.items()]
+        note_bits.append("Live listing fetch failed for " + ", ".join(parts)
+                         + " — dealer site unreachable/blocked from the build server; "
+                           "showing the last successfully scraped data for those dealers.")
     if empty_dealers:
         note_bits.append("No Extended Range Starray EM-i demos found at: "
                          + ", ".join(empty_dealers) + ".")
@@ -625,8 +635,13 @@ def scrape_dealer(name, platform, url):
 
 
 def main():
+    here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser(description="Scrape Geely dealer sites and build car.html")
     ap.add_argument("--out", default="car.html", help="output HTML file (default car.html)")
+    ap.add_argument("--cache", default=os.path.join(here, "car_cache.json"),
+                    help="JSON cache of last successful scrape per dealer "
+                         "(fallback when a dealer site blocks the build server)")
+    ap.add_argument("--no-cache", action="store_true", help="disable cache fallback")
     ap.add_argument("--only", default=None, help="comma-separated dealer names to scrape")
     ap.add_argument("--workers", type=int, default=8, help="parallel detail-page fetches")
     args = ap.parse_args()
@@ -634,29 +649,53 @@ def main():
     only = {s.strip().lower() for s in args.only.split(",")} if args.only else None
     all_cars = []
     empty_dealers = []
+    stale = {}          # dealer -> date string of cached data used
+    cache = {"dealers": {}}
+    if not args.no_cache and os.path.exists(args.cache):
+        try:
+            with open(args.cache, encoding="utf-8") as f:
+                cache = json.load(f)
+        except Exception:  # noqa: BLE001 - corrupt cache is not fatal
+            cache = {"dealers": {}}
 
     for name, platform, url in DEALERS:
         if only and name.lower() not in only:
             continue
         try:
             cars, enrich = scrape_dealer(name, platform, url)
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:  # noqa: BLE001 - listing fetch failed
             print(f"[{name}] LISTING FAILED: {e}", file=sys.stderr)
-            empty_dealers.append(name)
-            continue
+            cached = cache.get("dealers", {}).get(name)
+            if not args.no_cache and cached and cached.get("cars"):
+                cars = json.loads(json.dumps(cached["cars"]))  # deep copy
+                stale[name] = cached.get("scraped_at", "unknown date")
+                print(f"[{name}] using cached data from {stale[name]} ({len(cars)} cars)")
+            else:
+                empty_dealers.append(name)
+                continue
         print(f"[{name}] {len(cars)} ER car(s) on listing")
-        time.sleep(SLEEP_BETWEEN_LISTINGS)
+        if name not in stale:
+            time.sleep(SLEEP_BETWEEN_LISTINGS)
 
-        # enrich detail pages in parallel
-        if platform == "mattaki":
-            with cf.ThreadPoolExecutor(max_workers=args.workers) as ex:
-                results = list(ex.map(enrich, cars))
-            cars = [c for c in results if c is not None]
+            # enrich detail pages in parallel
+            if platform == "mattaki":
+                with cf.ThreadPoolExecutor(max_workers=args.workers) as ex:
+                    results = list(ex.map(enrich, cars))
+                cars = [c for c in results if c is not None]
+            else:
+                with cf.ThreadPoolExecutor(max_workers=args.workers) as ex:
+                    cars = list(ex.map(enrich, cars))
+            print(f"[{name}] {len(cars)} ER car(s) after detail check")
+
+            # update cache for dealers scraped live this run
+            if not args.no_cache:
+                cache.setdefault("dealers", {})[name] = {
+                    "scraped_at": time.strftime("%Y-%m-%d %H:%M"),
+                    "cars": cars,
+                }
         else:
-            with cf.ThreadPoolExecutor(max_workers=args.workers) as ex:
-                cars = list(ex.map(enrich, cars))
+            print(f"[{name}] {len(cars)} ER car(s) from cache")
 
-        print(f"[{name}] {len(cars)} ER car(s) after detail check")
         if not cars:
             empty_dealers.append(name)
         all_cars.extend(cars)
@@ -664,14 +703,21 @@ def main():
     # cheapest first; no-price last (stable)
     all_cars.sort(key=lambda c: (price_value(c) is None, price_value(c) or 0))
 
-    html = build_html(all_cars, empty_dealers)
+    html = build_html(all_cars, empty_dealers, stale)
     with open(args.out, "w", encoding="utf-8") as f:
         f.write(html)
-
     print(f"\nWrote {args.out}: {len(all_cars)} cars, "
           f"{len({c['dealer'] for c in all_cars})} dealers with stock")
+    if stale:
+        print("Served from cache (listing fetch failed): "
+              + ", ".join(f"{n} ({d})" for n, d in stale.items()))
     if empty_dealers:
         print("Dealers with no ER stock: " + ", ".join(empty_dealers))
+
+    if not args.no_cache:
+        with open(args.cache, "w", encoding="utf-8") as f:
+            json.dump(cache, f, indent=1, ensure_ascii=False)
+        print(f"Updated cache: {args.cache}")
 
 
 if __name__ == "__main__":
