@@ -239,6 +239,8 @@ def scrape_ds(name, url):
     """
     import urllib.parse
     html = fetch(url)
+    if "carSearchCard" not in html:
+        raise RuntimeError(f"listing page has no car cards (blocked/challenged?): {url}")
     cars = []
     host = re.match(r"(https?://[^/]+)", url).group(1)
     for card_raw in html.split("carSearchCard")[1:]:
@@ -328,6 +330,12 @@ def scrape_dd(name, url):
             if pages_fetched == 0:
                 raise  # never got a single page -> let main() fall back to cache
             break  # later pages failed; keep what we have
+        if "stock-item stockListItem" not in html and "ddDataLayer" not in html:
+            err = RuntimeError(f"listing page has no stock markup (blocked/challenged?): {page_url}")
+            print(f"  ! {name}: {err}", file=sys.stderr)
+            if pages_fetched == 0:
+                raise
+            break
         pages_fetched += 1
         for card in html.split('<div class="stock-item stockListItem')[1:]:
             model_m = re.search(r'data-stockmodel="([^"]+)"', card)
@@ -406,6 +414,8 @@ def enrich_dd(car):
 # --------------------------------------------------------------------------
 def scrape_imotor(name, url):
     html = fetch(url)
+    if '"stockNumber"' not in html:
+        raise RuntimeError(f"listing page has no vehicle records (blocked/challenged?): {url}")
     dec = json.JSONDecoder()
     cars = []
     seen = set()
@@ -473,6 +483,8 @@ def enrich_imotor(car):
 # --------------------------------------------------------------------------
 def scrape_mattaki(name, url):
     html = fetch(url)
+    if "/demo-car/" not in html:
+        raise RuntimeError(f"listing page has no vehicle links (blocked/challenged?): {url}")
     base = re.match(r"(https?://[^/]+)", url).group(1)
     cars = []
     for m in set(re.findall(r'href="(/demo-car/geely/starray-em-i/[^"/]+)/?"', html)):
