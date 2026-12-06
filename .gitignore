@@ -1,0 +1,8 @@
+# generated output — built by .github/workflows/build-table.yml and
+# deployed to GitHub Pages, never committed
+car.html
+index.html
+_site/
+
+__pycache__/
+*.pyc

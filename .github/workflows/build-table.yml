@@ -10,7 +10,9 @@ on:
   workflow_dispatch: {} # manual run (bypasses the 6 AM gate)
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 concurrency:
   group: build-table
@@ -19,6 +21,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -43,21 +48,19 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Scrape dealer sites and build tables
+      - name: Scrape dealer sites and build table
         if: steps.gate.outputs.run == 'true'
         run: |
-          python3 build_from_dealers.py --out car.html
-          cp car.html index.html
+          mkdir -p _site
+          python3 build_from_dealers.py --out _site/index.html
 
-      - name: Commit and push if changed
+      - name: Upload Pages artifact
         if: steps.gate.outputs.run == 'true'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add car.html index.html car_cache.json
-          if git diff --cached --quiet; then
-            echo "No changes — table is up to date."
-          else
-            git commit -m "chore: refresh car table ($(TZ=Australia/Melbourne date '+%d %b %Y %H:%M') Melbourne)"
-            git push
-          fi
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        if: steps.gate.outputs.run == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4
