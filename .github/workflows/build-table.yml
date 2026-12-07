@@ -2,12 +2,16 @@ name: Build car table
 
 on:
   schedule:
-    # Hourly ticks. GitHub's scheduler can delay or drop ticks on low-activity
-    # repos (the old once-daily 6 AM cron was skipped entirely on 07 Dec 2026),
-    # so instead of betting on a single tick, tick hourly and let the gate
-    # decide: build at most once per day, from 6:00 AM Melbourne, with catch-up
-    # retries if a tick is missed or a build fails.
-    - cron: "0 * * * *"
+    # Hourly ticks at minute 17 — the top of every hour is GitHub's busiest
+    # scheduling slot and :00 crons are frequently delayed or dropped.
+    # GitHub's scheduler is best-effort: ticks can be delayed by hours or
+    # dropped entirely (the old once-daily 6 AM cron was skipped on 07 Dec
+    # 2026), so instead of betting on a single tick we tick hourly and let
+    # the gate decide: build at most once per day, from 6:00 AM Melbourne,
+    # with catch-up retries if a tick is missed or a build fails.
+    # NOTE: do not churn this line — every schedule change resets GitHub's
+    # registration of it, and the first run can take several hours after.
+    - cron: "17 * * * *"
   workflow_dispatch: {} # manual run (bypasses the gate)
 
 permissions:
