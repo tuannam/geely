@@ -33,11 +33,23 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from datetime import datetime
 from html import escape
+from zoneinfo import ZoneInfo
 
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36")
 MODEL = "Starray EM-i Inspire Extended Range"
+MELBOURNE = ZoneInfo("Australia/Melbourne")
+
+
+def mel_stamp(fmt):
+    """Timestamp in the audience's timezone, not the build machine's clock.
+
+    GitHub Actions runners run in UTC, so time.strftime() would stamp a
+    6 AM Melbourne build with yesterday's date.
+    """
+    return datetime.now(MELBOURNE).strftime(fmt)
 TITLE = "Geely Starray EM-i Extended Range — Demo Cars (VIC)"
 TIMEOUT = 30
 RETRIES = 2
@@ -604,7 +616,7 @@ def build_html(cars, empty_dealers, stale=None):
 <header>
   <h1>Geely Starray EM-i Inspire Extended Range P145 — Demo Cars (VIC)</h1>
   <p>{len(cars)} available across {n_dealers} dealers &middot; ordered by price (cheapest first)
-  &middot; scraped {time.strftime("%d %b %Y")} &middot; tap an image or stock number to open the car page</p>
+  &middot; scraped {mel_stamp("%d %b %Y")} &middot; tap an image or stock number to open the car page</p>
 </header>
 <div class="wrap">
 <table>
@@ -702,7 +714,7 @@ def main():
             # update cache for dealers scraped live this run
             if not args.no_cache:
                 cache.setdefault("dealers", {})[name] = {
-                    "scraped_at": time.strftime("%Y-%m-%d %H:%M"),
+                    "scraped_at": mel_stamp("%Y-%m-%d %H:%M"),
                     "cars": cars,
                 }
         else:
