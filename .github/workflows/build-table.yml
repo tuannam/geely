@@ -2,14 +2,16 @@ name: Build car table
 
 on:
   schedule:
-    # Two UTC hours cover both Melbourne DST offsets; the gate step below
-    # skips the run that is not exactly 6:00 AM in Australia/Melbourne.
-    #   19:00 UTC = 6:00 AM AEDT (daylight saving, Oct-Apr)
-    #   20:00 UTC = 6:00 AM AEST (standard time, Apr-Oct)
-    - cron: "0 19,20 * * *"
-  workflow_dispatch: {} # manual run (bypasses the 6 AM gate)
+    # Hourly ticks. GitHub's scheduler can delay or drop ticks on low-activity
+    # repos (the old once-daily 6 AM cron was skipped entirely on 07 Dec 2026),
+    # so instead of betting on a single tick, tick hourly and let the gate
+    # decide: build at most once per day, from 6:00 AM Melbourne, with catch-up
+    # retries if a tick is missed or a build fails.
+    - cron: "0 * * * *"
+  workflow_dispatch: {} # manual run (bypasses the gate)
 
 permissions:
+  actions: read # gate queries this workflow's run history for same-day dedup
   contents: read
   pages: write
   id-token: write
@@ -27,20 +29,43 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Gate — only run at 6 AM Melbourne (unless manual)
+      - name: Gate — build at most once per day, from 6 AM Melbourne (unless manual)
         id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "Manual dispatch — running regardless of hour."
             echo "run=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          hour=$(TZ=Australia/Melbourne date +%H)
+          hour=$((10#$(TZ=Australia/Melbourne date +%H)))
           echo "Melbourne local hour: $hour"
-          if [ "$hour" = "06" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          else
+          if [ "$hour" -lt 6 ]; then
+            echo "Before 6 AM Melbourne — skipping."
             echo "run=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # From 6 AM onwards, any hourly tick may build — but only if no build
+          # has succeeded today (Melbourne) yet. Covers missed/skipped ticks and
+          # retries automatically when an earlier build failed.
+          cutoff=$(python3 - <<'PY'
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          mel = ZoneInfo("Australia/Melbourne")
+          now = datetime.now(mel)
+          midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
+          print(midnight.astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ"))
+          PY
+          )
+          built=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/build-table.yml/runs?created=%3E%3D${cutoff}&per_page=100" \
+            --jq '[.workflow_runs[] | select(.conclusion == "success")] | length')
+          echo "Successful builds today (Melbourne): $built"
+          if [ "$built" -ge 1 ]; then
+            echo "Already built today — skipping."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/setup-python@v5

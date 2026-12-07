@@ -7,7 +7,7 @@ Live table of all **Geely Starray EM-i Inspire Extended Range P145** demo cars a
 ## How it works
 
 - `build_from_dealers.py` — stdlib-only scraper. Fetches each dealer's demo listing, keeps only Extended Range cars that aren't sold, enriches with detail pages (interior, was-price, best photo), and renders the HTML table.
-- `.github/workflows/build-table.yml` — runs daily at 6:00 AM Melbourne and deploys the table to GitHub Pages. Manual runs: **Actions → Build car table → Run workflow**.
+- `.github/workflows/build-table.yml` — cron ticks hourly; the gate builds at most once per day, from 6:00 AM Melbourne (catch-up retries if a tick is skipped or a build fails), then deploys the table to GitHub Pages. Manual runs: **Actions → Build car table → Run workflow**.
 - `car_cache.json` — last-good data for South Yarra & Footscray, whose sites block GitHub's server IPs (403 WAF). When those sites are unreachable from the runner, the cached data is served instead and noted on the page. Run the scraper locally after their stock changes to refresh the cache.
 
 Run locally:
