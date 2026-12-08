@@ -586,23 +586,28 @@ def render_row(car):
     )
 
 
-def build_html(cars, empty_dealers, stale=None):
-    n_dealers = len({c["dealer"] for c in cars})
-    rows = "\n".join(render_row(c) for c in cars)
-    note_bits = [
+def build_notes(empty_dealers, stale):
+    """Footer notes, shared by the JSON data and the legacy HTML render."""
+    notes = [
         "Prices are drive-away as advertised; confirm with dealer.",
-        "&ldquo;&mdash;&rdquo; = not published on the listing.",
+        "“—” = not published on the listing.",
         "Vehicles marked sold on dealer sites are excluded.",
     ]
     if stale:
         parts = [f"{n} (last scraped {d})" for n, d in stale.items()]
-        note_bits.append("Live listing fetch failed for " + ", ".join(parts)
-                         + " — dealer site unreachable/blocked from the build server; "
-                           "showing the last successfully scraped data for those dealers.")
+        notes.append("Live listing fetch failed for " + ", ".join(parts)
+                     + " — dealer site unreachable/blocked from the build server; "
+                       "showing the last successfully scraped data for those dealers.")
     if empty_dealers:
-        note_bits.append("No Extended Range Starray EM-i demos found at: "
-                         + ", ".join(empty_dealers) + ".")
-    note = " ".join(note_bits)
+        notes.append("No Extended Range Starray EM-i demos found at: "
+                     + ", ".join(empty_dealers) + ".")
+    return notes
+
+
+def build_html(cars, notes):
+    n_dealers = len({c["dealer"] for c in cars})
+    rows = "\n".join(render_row(c) for c in cars)
+    note = escape(" ".join(notes))
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -660,8 +665,11 @@ def scrape_dealer(name, platform, url):
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
-    ap = argparse.ArgumentParser(description="Scrape Geely dealer sites and build car.html")
-    ap.add_argument("--out", default="car.html", help="output HTML file (default car.html)")
+    ap = argparse.ArgumentParser(description="Scrape Geely dealer sites and build the car table")
+    ap.add_argument("--out", default=None,
+                    help="optional standalone HTML output (legacy render, no filter)")
+    ap.add_argument("--json", default=None,
+                    help="optional data JSON output, consumed by site/index.html")
     ap.add_argument("--cache", default=os.path.join(here, "car_cache.json"),
                     help="JSON cache of last successful scrape per dealer "
                          "(fallback when a dealer site blocks the build server)")
@@ -727,11 +735,29 @@ def main():
     # cheapest first; no-price last (stable)
     all_cars.sort(key=lambda c: (price_value(c) is None, price_value(c) or 0))
 
-    html = build_html(all_cars, empty_dealers, stale)
-    with open(args.out, "w", encoding="utf-8") as f:
-        f.write(html)
-    print(f"\nWrote {args.out}: {len(all_cars)} cars, "
-          f"{len({c['dealer'] for c in all_cars})} dealers with stock")
+    n_dealers = len({c["dealer"] for c in all_cars})
+    if args.json:
+        data = {
+            "title": TITLE,
+            "subtitle": "Geely Starray EM-i Inspire Extended Range P145 — Demo Cars (VIC)",
+            "scraped_date": mel_stamp("%d %b %Y"),
+            "generated_at": mel_stamp("%Y-%m-%d %H:%M"),
+            "cars": all_cars,
+            "notes": build_notes(empty_dealers, stale),
+        }
+        with open(args.json, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False)
+        print(f"\nWrote {args.json}: {len(all_cars)} cars, {n_dealers} dealers with stock")
+
+    if args.out:
+        html = build_html(all_cars, build_notes(empty_dealers, stale))
+        with open(args.out, "w", encoding="utf-8") as f:
+            f.write(html)
+        print(f"Wrote {args.out}: {len(all_cars)} cars, {n_dealers} dealers with stock")
+
+    if not args.json and not args.out:
+        print(f"\nNothing written (pass --json and/or --out): "
+              f"{len(all_cars)} cars, {n_dealers} dealers with stock")
     if stale:
         print("Served from cache (listing fetch failed): "
               + ", ".join(f"{n} ({d})" for n, d in stale.items()))

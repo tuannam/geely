@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geely Starray EM-i Extended Range — Demo Cars (VIC)</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --ink: #1c2430;
+    --muted: #66707d;
+    --line: #e4e8ee;
+    --accent: #0b5cab;
+    --price: #0a7a3c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  header {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    padding: 20px 24px;
+  }
+  header h1 { margin: 0 0 4px; font-size: 22px; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  .wrap { padding: 20px 24px 48px; }
+  .filters {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+  }
+  .filters .row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+  .filters .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 13px;
+    cursor: pointer;
+    user-select: none;
+    background: #fff;
+  }
+  .chip:hover { border-color: var(--accent); }
+  .chip input { accent-color: var(--accent); margin: 0; cursor: pointer; }
+  .chip .n { color: var(--muted); font-size: 11px; }
+  .chip.off { background: #f2f4f7; }
+  .chip.off .name { color: var(--muted); text-decoration: line-through; }
+  .filters .actions { margin-left: auto; }
+  .filters .actions button {
+    border: none;
+    background: none;
+    color: var(--accent);
+    font-size: 12px;
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+  .filters .actions button:hover { text-decoration: underline; }
+  #count-line { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+  #status {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  #status.error { color: #b42318; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  thead th {
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--muted);
+    padding: 10px 12px;
+    border-bottom: 2px solid var(--line);
+    background: #fafbfc;
+    position: sticky;
+    top: 0;
+  }
+  tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    vertical-align: middle;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #f2f7fd; }
+  td.img { width: 150px; }
+  td.img a { display: block; }
+  td.img img {
+    width: 140px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    display: block;
+    background: #eef1f4;
+  }
+  a.stock { color: var(--accent); font-weight: 600; text-decoration: none; }
+  a.stock:hover { text-decoration: underline; }
+  td.price { font-weight: 700; color: var(--price); white-space: nowrap; }
+  td.price.na { color: var(--muted); font-weight: 500; }
+  .was { display: block; font-size: 11px; color: var(--muted); font-weight: 400; text-decoration: line-through; }
+  .note { color: var(--muted); font-size: 13px; margin-top: 14px; }
+  @media (max-width: 720px) {
+    td.img { width: 96px; }
+    td.img img { width: 88px; height: 58px; }
+    tbody td, thead th { padding: 8px; font-size: 12px; }
+    .filters .actions { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Geely Starray EM-i Inspire Extended Range P145 — Demo Cars (VIC)</h1>
+  <p id="meta">Loading&hellip;</p>
+</header>
+<div class="wrap">
+  <section class="filters" id="filters" hidden>
+    <div class="row">
+      <span class="label">Exterior colour:</span>
+      <span id="chips"></span>
+      <span class="actions">
+        <button type="button" id="select-all">All</button>
+        <button type="button" id="select-none">None</button>
+      </span>
+    </div>
+    <p id="count-line"></p>
+  </section>
+  <div id="status">Loading car data&hellip;</div>
+  <noscript><p class="note">This page needs JavaScript to load the car data and colour filter.</p></noscript>
+  <table id="table" hidden>
+    <thead>
+      <tr>
+        <th></th>
+        <th>Dealer</th>
+        <th>Stock #</th>
+        <th>Model</th>
+        <th>Exterior</th>
+        <th>Interior</th>
+        <th>KM</th>
+        <th>Price (drive away)</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <p class="note" id="notes"></p>
+</div>
+<script>
+"use strict";
+
+const MODEL = "Starray EM-i Inspire Extended Range";
+const NO_PHOTO = "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' " +
+  "width='280' height='180'%3E%3Crect width='280' height='180' fill='%23eef1f4'/%3E" +
+  "%3Ctext x='140' y='96' font-family='sans-serif' font-size='15' fill='%2398a2ae' " +
+  "text-anchor='middle'%3ENo photo%3C/text%3E%3C/svg%3E";
+
+// Exterior colour names are grouped into families so e.g. "Shadow Black"
+// and "Polar Black" are filtered together under "Black".
+const FAMILIES = [
+  ["Black", /black/i],
+  ["White", /white/i],
+  ["Grey", /grey|gray/i],
+  ["Silver", /silver/i],
+  ["Blue", /blue/i],
+  ["Green", /green/i],
+  ["Red", /red/i],
+];
+const UNSPECIFIED = "Unspecified";
+
+function familyOf(ext) {
+  if (!ext) return UNSPECIFIED;
+  for (const [name, re] of FAMILIES) if (re.test(ext)) return name;
+  return ext; // unusual colour: its own family
+}
+
+const state = { cars: [], rows: [], families: new Map(), unchecked: new Set() };
+
+function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") node.className = v;
+    else if (k === "text") node.textContent = v;
+    else node.setAttribute(k, v);
+  }
+  for (const child of children) node.appendChild(child);
+  return node;
+}
+
+function buildRow(car) {
+  const url = car.url || "";
+  const link = el("a", { href: url, target: "_blank", rel: "noopener" });
+  const img = el("img", { src: car.img || NO_PHOTO, alt: `${car.dealer} ${car.stock}`, loading: "lazy" });
+  link.appendChild(img);
+  const imgCell = el("td", { class: "img" }, link);
+
+  const stockLink = el("a", { class: "stock", href: url, target: "_blank", rel: "noopener", text: car.stock });
+  const stockCell = el("td", {}, stockLink);
+
+  let priceCell;
+  if (car.price) {
+    const frag = document.createDocumentFragment();
+    frag.appendChild(document.createTextNode(car.price));
+    if (car.was) frag.appendChild(el("span", { class: "was", text: "was " + car.was }));
+    priceCell = el("td", { class: "price" }, frag);
+  } else {
+    priceCell = el("td", { class: "price na", text: car.price_txt || "Enquire" });
+  }
+
+  return el("tr", {},
+    imgCell,
+    el("td", { text: car.dealer }),
+    stockCell,
+    el("td", { text: MODEL }),
+    el("td", { text: car.ext || "—" }),
+    el("td", { text: car.int || "—" }),
+    el("td", { text: car.km || "—" }),
+    priceCell);
+}
+
+function buildChips() {
+  // family -> { count, colors:Set }
+  const info = new Map();
+  for (const car of state.cars) {
+    const fam = familyOf(car.ext);
+    if (!info.has(fam)) info.set(fam, { count: 0, colors: new Set() });
+    const e = info.get(fam);
+    e.count++;
+    if (car.ext) e.colors.add(car.ext);
+  }
+  state.families = info;
+
+  const names = [...info.keys()].sort((a, b) => {
+    if (a === UNSPECIFIED) return 1;
+    if (b === UNSPECIFIED) return -1;
+    return a.localeCompare(b);
+  });
+
+  const chips = document.getElementById("chips");
+  chips.textContent = "";
+  for (const name of names) {
+    const input = el("input", { type: "checkbox", checked: "" });
+    input.addEventListener("change", () => {
+      if (input.checked) state.unchecked.delete(name);
+      else state.unchecked.add(name);
+      applyFilter();
+    });
+    const covered = [...info.get(name).colors].sort().join(", ");
+    const label = el("label", {
+      class: "chip",
+      title: covered ? `${name}: ${covered}` : `${name}: no colour published`,
+    }, input, el("span", { class: "name", text: name }), el("span", { class: "n", text: info.get(name).count }));
+    chips.appendChild(label);
+  }
+}
+
+function applyFilter() {
+  let shown = 0;
+  state.cars.forEach((car, i) => {
+    const visible = !state.unchecked.has(familyOf(car.ext));
+    state.rows[i].hidden = !visible;
+    if (visible) shown++;
+  });
+  document.querySelectorAll(".chip").forEach(chip => {
+    const input = chip.querySelector("input");
+    chip.classList.toggle("off", !input.checked);
+  });
+  document.getElementById("count-line").textContent =
+    `Showing ${shown} of ${state.cars.length} cars` +
+    (state.unchecked.size ? ` · ${state.unchecked.size} colour${state.unchecked.size > 1 ? "s" : ""} hidden` : "");
+}
+
+function setAll(checked) {
+  document.querySelectorAll(".chip input").forEach(input => { input.checked = checked; });
+  state.unchecked.clear();
+  if (!checked) for (const name of state.families.keys()) state.unchecked.add(name);
+  applyFilter();
+}
+
+function render(data) {
+  state.cars = data.cars || [];
+  document.title = data.title || document.title;
+  const dealers = new Set(state.cars.map(c => c.dealer)).size;
+  document.getElementById("meta").textContent =
+    `${state.cars.length} available across ${dealers} dealers · ordered by price (cheapest first)` +
+    ` · scraped ${data.scraped_date || "unknown"} · tap an image or stock number to open the car page`;
+
+  const tbody = document.getElementById("tbody");
+  tbody.textContent = "";
+  state.rows = state.cars.map(car => {
+    const row = buildRow(car);
+    tbody.appendChild(row);
+    return row;
+  });
+
+  buildChips();
+  document.getElementById("filters").hidden = false;
+  document.getElementById("table").hidden = false;
+  document.getElementById("status").hidden = true;
+  document.getElementById("notes").textContent = (data.notes || []).join(" ");
+  applyFilter();
+}
+
+function fail(msg) {
+  const status = document.getElementById("status");
+  status.hidden = false;
+  status.classList.add("error");
+  status.textContent = msg;
+  document.getElementById("meta").textContent = "Data unavailable";
+}
+
+document.getElementById("select-all").addEventListener("click", () => setAll(true));
+document.getElementById("select-none").addEventListener("click", () => setAll(false));
+
+fetch("data.json", { cache: "no-cache" })
+  .then(res => {
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  })
+  .then(render)
+  .catch(err => {
+    if (location.protocol === "file:") {
+      fail("Could not load data.json — open this page via a local web server " +
+           "(e.g. `python3 -m http.server` in this folder), not as a file.");
+    } else {
+      fail("Could not load car data (" + err.message + "). Please try again later.");
+    }
+  });
+</script>
+</body>
+</html>

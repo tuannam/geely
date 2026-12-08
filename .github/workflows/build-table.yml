@@ -81,7 +81,9 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         run: |
           mkdir -p _site
-          python3 build_from_dealers.py --out _site/index.html
+          # Static viewer (fetches data.json, renders table + colour filter)
+          cp site/index.html _site/index.html
+          python3 build_from_dealers.py --json _site/data.json
 
       - name: Upload Pages artifact
         if: steps.gate.outputs.run == 'true'
