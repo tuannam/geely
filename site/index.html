@@ -42,6 +42,7 @@
     flex-wrap: wrap;
     gap: 6px 10px;
   }
+  .filters .row + .row { margin-top: 10px; }
   .filters .label {
     font-size: 12px;
     text-transform: uppercase;
@@ -149,10 +150,18 @@
   <section class="filters" id="filters" hidden>
     <div class="row">
       <span class="label">Exterior colour:</span>
-      <span id="chips"></span>
+      <span id="chips-ext"></span>
       <span class="actions">
-        <button type="button" id="select-all">All</button>
-        <button type="button" id="select-none">None</button>
+        <button type="button" id="all-ext">All</button>
+        <button type="button" id="none-ext">None</button>
+      </span>
+    </div>
+    <div class="row">
+      <span class="label">Interior colour:</span>
+      <span id="chips-int"></span>
+      <span class="actions">
+        <button type="button" id="all-int">All</button>
+        <button type="button" id="none-int">None</button>
       </span>
     </div>
     <p id="count-line"></p>
@@ -204,7 +213,9 @@ function familyOf(ext) {
   return ext; // unusual colour: its own family
 }
 
-const state = { cars: [], rows: [], families: new Map(), unchecked: new Set() };
+function makeFilter() { return { families: new Map(), unchecked: new Set() }; }
+
+const state = { cars: [], rows: [], filters: { ext: makeFilter(), int: makeFilter() } };
 
 function el(tag, attrs, ...children) {
   const node = document.createElement(tag);
@@ -248,38 +259,38 @@ function buildRow(car) {
     priceCell);
 }
 
-function buildChips() {
+function buildChips(field) {
   // family -> { count, colors:Set }
-  const info = new Map();
+  const f = state.filters[field];
+  f.families = new Map();
   for (const car of state.cars) {
-    const fam = familyOf(car.ext);
-    if (!info.has(fam)) info.set(fam, { count: 0, colors: new Set() });
-    const e = info.get(fam);
+    const fam = familyOf(car[field]);
+    if (!f.families.has(fam)) f.families.set(fam, { count: 0, colors: new Set() });
+    const e = f.families.get(fam);
     e.count++;
-    if (car.ext) e.colors.add(car.ext);
+    if (car[field]) e.colors.add(car[field]);
   }
-  state.families = info;
 
-  const names = [...info.keys()].sort((a, b) => {
+  const names = [...f.families.keys()].sort((a, b) => {
     if (a === UNSPECIFIED) return 1;
     if (b === UNSPECIFIED) return -1;
     return a.localeCompare(b);
   });
 
-  const chips = document.getElementById("chips");
+  const chips = document.getElementById("chips-" + field);
   chips.textContent = "";
   for (const name of names) {
     const input = el("input", { type: "checkbox", checked: "" });
     input.addEventListener("change", () => {
-      if (input.checked) state.unchecked.delete(name);
-      else state.unchecked.add(name);
+      if (input.checked) f.unchecked.delete(name);
+      else f.unchecked.add(name);
       applyFilter();
     });
-    const covered = [...info.get(name).colors].sort().join(", ");
+    const covered = [...f.families.get(name).colors].sort().join(", ");
     const label = el("label", {
       class: "chip",
       title: covered ? `${name}: ${covered}` : `${name}: no colour published`,
-    }, input, el("span", { class: "name", text: name }), el("span", { class: "n", text: info.get(name).count }));
+    }, input, el("span", { class: "name", text: name }), el("span", { class: "n", text: f.families.get(name).count }));
     chips.appendChild(label);
   }
 }
@@ -287,7 +298,8 @@ function buildChips() {
 function applyFilter() {
   let shown = 0;
   state.cars.forEach((car, i) => {
-    const visible = !state.unchecked.has(familyOf(car.ext));
+    const visible = !state.filters.ext.unchecked.has(familyOf(car.ext))
+                 && !state.filters.int.unchecked.has(familyOf(car.int));
     state.rows[i].hidden = !visible;
     if (visible) shown++;
   });
@@ -295,15 +307,17 @@ function applyFilter() {
     const input = chip.querySelector("input");
     chip.classList.toggle("off", !input.checked);
   });
+  const hidden = state.filters.ext.unchecked.size + state.filters.int.unchecked.size;
   document.getElementById("count-line").textContent =
     `Showing ${shown} of ${state.cars.length} cars` +
-    (state.unchecked.size ? ` · ${state.unchecked.size} colour${state.unchecked.size > 1 ? "s" : ""} hidden` : "");
+    (hidden ? ` · ${hidden} colour${hidden > 1 ? "s" : ""} hidden` : "");
 }
 
-function setAll(checked) {
-  document.querySelectorAll(".chip input").forEach(input => { input.checked = checked; });
-  state.unchecked.clear();
-  if (!checked) for (const name of state.families.keys()) state.unchecked.add(name);
+function setAll(field, checked) {
+  document.querySelectorAll(`#chips-${field} input`).forEach(input => { input.checked = checked; });
+  const f = state.filters[field];
+  f.unchecked.clear();
+  if (!checked) for (const name of f.families.keys()) f.unchecked.add(name);
   applyFilter();
 }
 
@@ -323,7 +337,8 @@ function render(data) {
     return row;
   });
 
-  buildChips();
+  buildChips("ext");
+  buildChips("int");
   document.getElementById("filters").hidden = false;
   document.getElementById("table").hidden = false;
   document.getElementById("status").hidden = true;
@@ -339,8 +354,10 @@ function fail(msg) {
   document.getElementById("meta").textContent = "Data unavailable";
 }
 
-document.getElementById("select-all").addEventListener("click", () => setAll(true));
-document.getElementById("select-none").addEventListener("click", () => setAll(false));
+for (const field of ["ext", "int"]) {
+  document.getElementById("all-" + field).addEventListener("click", () => setAll(field, true));
+  document.getElementById("none-" + field).addEventListener("click", () => setAll(field, false));
+}
 
 fetch("data.json", { cache: "no-cache" })
   .then(res => {
