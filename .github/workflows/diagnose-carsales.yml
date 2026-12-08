@@ -1,0 +1,24 @@
+name: Diagnose carsales access
+on:
+  workflow_dispatch: {}
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe carsales from runner
+        run: |
+          UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+          echo "=== search page ==="
+          curl -s -o /tmp/cs.html -w "HTTP %{http_code} | %{size_download} bytes\n" --max-time 40 \
+            -H "User-Agent: $UA" -H "Accept: text/html,application/xhtml+xml" -H "Accept-Language: en-AU,en;q=0.9" \
+            "https://www.carsales.com.au/cars/geely/starray-em-i/inspire-extended-range-badge/victoria-state/"
+          echo "OAG-AD mentions: $(grep -c 'OAG-AD-' /tmp/cs.html || true)"
+          head -c 400 /tmp/cs.html; echo
+          echo "=== detail page ==="
+          curl -s -o /tmp/cs2.html -w "HTTP %{http_code} | %{size_download} bytes\n" --max-time 40 \
+            -H "User-Agent: $UA" -H "Accept: text/html,application/xhtml+xml" \
+            "https://www.carsales.com.au/cars/details/2026-geely-starray-em-i-inspire-extended-range-auto-my27/OAG-AD-26173048/"
+          echo "marker counts:"
+          grep -oiE "stock ?no|exterior|interior|Dealer demo" /tmp/cs2.html 2>/dev/null | sort | uniq -c | head -6 || true
+          head -c 300 /tmp/cs2.html; echo
