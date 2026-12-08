@@ -132,6 +132,17 @@
   td.price { font-weight: 700; color: var(--price); white-space: nowrap; }
   td.price.na { color: var(--muted); font-weight: 500; }
   .was { display: block; font-size: 11px; color: var(--muted); font-weight: 400; text-decoration: line-through; }
+  .cond {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 11px;
+    color: var(--muted);
+    background: #fafbfc;
+    white-space: nowrap;
+  }
   .note { color: var(--muted); font-size: 13px; margin-top: 14px; }
   @media (max-width: 720px) {
     td.img { width: 96px; }
@@ -248,9 +259,13 @@ function buildRow(car) {
     priceCell = el("td", { class: "price na", text: car.price_txt || "Enquire" });
   }
 
+  const dealerCell = el("td", {});
+  dealerCell.appendChild(document.createTextNode(car.dealer));
+  if (car.cond) dealerCell.appendChild(el("span", { class: "cond", text: car.cond }));
+
   return el("tr", {},
     imgCell,
-    el("td", { text: car.dealer }),
+    dealerCell,
     stockCell,
     el("td", { text: MODEL }),
     el("td", { text: car.ext || "—" }),

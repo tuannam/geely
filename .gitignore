@@ -5,5 +5,8 @@
 _site/
 site/data.json
 
+# carsales session cookies — personal credentials, NEVER commit
+carsales_cookies.txt
+
 __pycache__/
 *.pyc

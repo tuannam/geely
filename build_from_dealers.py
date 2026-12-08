@@ -586,7 +586,7 @@ def render_row(car):
     )
 
 
-def build_notes(empty_dealers, stale):
+def build_notes(empty_dealers, stale, carsales=None):
     """Footer notes, shared by the JSON data and the legacy HTML render."""
     notes = [
         "Prices are drive-away as advertised; confirm with dealer.",
@@ -601,7 +601,84 @@ def build_notes(empty_dealers, stale):
     if empty_dealers:
         notes.append("No Extended Range Starray EM-i demos found at: "
                      + ", ".join(empty_dealers) + ".")
+    if carsales:
+        bit = (f"carsales.com.au contributes {carsales['added']} listing(s) from sellers "
+               f"not tracked above (a carsales car already listed by a dealer is skipped — "
+               f"matched on stock number or price + km). Carsales blocks automated access, "
+               f"so that source is only as fresh as its cache refresh "
+               f"({carsales.get('scraped_at') or 'unknown'}).")
+        if carsales.get("partial"):
+            bit += " Last refresh was incomplete (blocked part-way); more listings may appear next refresh."
+        notes.append(bit)
     return notes
+
+
+def _num(s):
+    """'$40,750' / '40750' / '2,022' -> int, else None."""
+    if not s:
+        return None
+    try:
+        return int(str(s).replace("$", "").replace(",", "").strip())
+    except ValueError:
+        return None
+
+
+def merge_carsales(all_cars, path):
+    """Turn carsales_cache.json listings into table rows.
+
+    A carsales listing is skipped when the same vehicle is already tracked from
+    a dealer site — matched on dealer stock number (exact) or price + km
+    (fallback, since carsales hides the stock number on some listings).
+    Returns (rows, info|None).
+    """
+    if not path or not os.path.exists(path):
+        return [], None
+    try:
+        with open(path, encoding="utf-8") as f:
+            cache = json.load(f)
+    except Exception:  # noqa: BLE001 - corrupt cache is not fatal
+        return [], None
+    listings = cache.get("listings") or []
+
+    dealer_stocks = {str(c.get("stock") or "").strip().upper()
+                     for c in all_cars if c.get("stock")}
+    dealer_pks = set()
+    for c in all_cars:
+        p, k = _num(c.get("price")), _num(c.get("km"))
+        if p is not None and k is not None:
+            dealer_pks.add((p, k))
+
+    rows, dupes = [], 0
+    for r in listings:
+        stock = (r.get("stock") or "").strip().upper()
+        p, k = _num(r.get("price")), _num(r.get("km"))
+        if (stock and stock in dealer_stocks) or \
+           (p is not None and k is not None and (p, k) in dealer_pks):
+            dupes += 1
+            continue
+        if p is not None and p <= 0:
+            p = None  # carsales hides the price on some listings ("price on request")
+        rows.append({
+            "dealer": "Carsales",
+            "cond": r.get("cond") or None,
+            "stock": r.get("stock") or "—",
+            "ext": r.get("ext") or None,
+            "int": r.get("int") or None,
+            "km": f"{k:,}" if k is not None else None,
+            "price": f"${p:,}" if p is not None else None,
+            "was": None,
+            "price_txt": None if p is not None else "Enquire",
+            "url": r.get("url"),
+            "img": r.get("img"),
+        })
+    info = {
+        "added": len(rows),
+        "dupes": dupes,
+        "total": len(listings),
+        "scraped_at": cache.get("scraped_at"),
+        "partial": bool(cache.get("partial")),
+    }
+    return rows, info
 
 
 def build_html(cars, notes):
@@ -674,6 +751,11 @@ def main():
                     help="JSON cache of last successful scrape per dealer "
                          "(fallback when a dealer site blocks the build server)")
     ap.add_argument("--no-cache", action="store_true", help="disable cache fallback")
+    ap.add_argument("--carsales", default=os.path.join(here, "carsales_cache.json"),
+                    help="carsales.com.au cache (see refresh_carsales.py); "
+                     "carsales blocks the build server, so it is always cache-fed")
+    ap.add_argument("--no-carsales", action="store_true",
+                    help="skip the carsales.com.au source entirely")
     ap.add_argument("--only", default=None, help="comma-separated dealer names to scrape")
     ap.add_argument("--workers", type=int, default=8, help="parallel detail-page fetches")
     args = ap.parse_args()
@@ -732,6 +814,17 @@ def main():
             empty_dealers.append(name)
         all_cars.extend(cars)
 
+    # carsales.com.au: cache-fed source (the site blocks the build server),
+    # deduped against everything the dealer sites contributed
+    cs_rows, cs_info = [], None
+    if not args.no_carsales:
+        cs_rows, cs_info = merge_carsales(all_cars, args.carsales)
+        if cs_info:
+            print(f"[carsales] {cs_info['added']} listing(s) added, "
+                  f"{cs_info['dupes']} deduped against dealer sites "
+                  f"(cache refreshed {cs_info['scraped_at']})")
+    all_cars.extend(cs_rows)
+
     # cheapest first; no-price last (stable)
     all_cars.sort(key=lambda c: (price_value(c) is None, price_value(c) or 0))
 
@@ -743,14 +836,14 @@ def main():
             "scraped_date": mel_stamp("%d %b %Y"),
             "generated_at": mel_stamp("%Y-%m-%d %H:%M"),
             "cars": all_cars,
-            "notes": build_notes(empty_dealers, stale),
+            "notes": build_notes(empty_dealers, stale, cs_info),
         }
         with open(args.json, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False)
         print(f"\nWrote {args.json}: {len(all_cars)} cars, {n_dealers} dealers with stock")
 
     if args.out:
-        html = build_html(all_cars, build_notes(empty_dealers, stale))
+        html = build_html(all_cars, build_notes(empty_dealers, stale, cs_info))
         with open(args.out, "w", encoding="utf-8") as f:
             f.write(html)
         print(f"Wrote {args.out}: {len(all_cars)} cars, {n_dealers} dealers with stock")
