@@ -8,10 +8,31 @@ Live table of all **Geely Starray EM-i Inspire Extended Range P145** demo cars a
 
 - `build_from_dealers.py` — stdlib-only scraper. Fetches each dealer's demo listing, keeps only Extended Range cars that aren't sold, enriches with detail pages (interior, was-price, best photo), and writes the data contract `data.json` (`--json`).
 - `site/index.html` — the deployed page: static HTML that fetches `data.json` and renders the table client-side, with **exterior & interior colour filters** (all colours ticked by default; untick to hide them — colours are grouped into families, so "Shadow Black" hides with "Black").
-- `.github/workflows/build-table.yml` — cron ticks hourly; the gate builds at most once per day, from 6:00 AM Melbourne (catch-up retries if a tick is skipped or a build fails), then deploys `site/index.html` + `data.json` to GitHub Pages. Manual runs: **Actions → Build car table → Run workflow**.
+- `.github/workflows/build-table.yml` — the gate builds at most once per day, from 6:00 AM Melbourne (catch-up retries if a tick is skipped or a build fails), then deploys `site/index.html` + `data.json` to GitHub Pages. GitHub's own `schedule` cron **silently drops ticks** on this repo, so the hourly trigger comes from the Mac instead (see *Daily timer* below). Manual runs: **Actions → Build car table → Run workflow**.
+- `timer_dispatch.sh` + `geely-table-timer.plist` — the Mac-side timer that dispatches the workflow (see *Daily timer* below).
 - `car_cache.json` — last-good data for South Yarra & Footscray, whose sites block GitHub's server IPs (403 WAF). When those sites are unreachable from the runner, the cached data is served instead and noted on the page. Run the scraper locally after their stock changes to refresh the cache.
 - `carsales_cache.json` — carsales.com.au listings for the same model/state (see below). Committed; the CI build merges it in and dedupes against the dealer-site cars.
 - `refresh_carsales.py` — refreshes the carsales cache (residential machine + browser cookies; see below).
+
+## Daily timer
+
+GitHub's `schedule` cron proved unreliable (observed: 35+ h of silent dropped ticks, no morning build). The daily build is therefore triggered from the Mac:
+
+- `~/Library/LaunchAgents/local.geely-table-timer.plist` (copy kept in this repo) runs `timer_dispatch.sh` at **:05 past each hour, 06:00–13:00 Melbourne time**.
+- `timer_dispatch.sh` dispatches **only if no run has succeeded yet for the current Melbourne day** — `gh workflow run` creates a `workflow_dispatch` event, which the workflow's gate treats as manual and always builds, so the once-per-day dedup lives on the timer side. A failed build is retried by the next hourly tick.
+- Missed ticks (Mac asleep/off) coalesce and fire when the Mac wakes, so a late start still produces the day's build.
+- Log: `~/Library/Logs/geely-table-timer.log`.
+- Limitation: no build on days the Mac is completely off (e.g. weekends). For 24/7 coverage, an external timer (cron-job.org → GitHub dispatch API) would need the same once-per-day check ported into it.
+
+Install / remove:
+
+```bash
+cp geely-table-timer.plist ~/Library/LaunchAgents/
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.geely-table-timer.plist
+# remove:
+launchctl bootout gui/$(id -u)/local.geely-table-timer
+rm ~/Library/LaunchAgents/local.geely-table-timer.plist
+```
 
 ## carsales.com.au source
 
