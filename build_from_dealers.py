@@ -29,6 +29,7 @@ import concurrent.futures as cf
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -186,7 +187,40 @@ def _iter_ssl_contexts():
 
 
 def fetch(url, timeout=TIMEOUT):
-    """GET a URL, return decoded HTML. Raises on failure after retries."""
+    """GET a URL, return decoded HTML. Raises on failure after retries.
+
+    When AU_HTTP_PROXY is set (see README), a 403 — the WAF block that hits
+    GitHub's runners on some dealer sites — is retried once through the proxy
+    before giving up to the cache fallback.
+    """
+    try:
+        return _fetch_direct(url, timeout)
+    except RuntimeError as e:
+        proxy = os.environ.get("AU_HTTP_PROXY", "").strip()
+        if proxy and "HTTP 403" in str(e):
+            return _fetch_via_proxy(url, timeout, proxy)
+        raise
+
+
+def _fetch_via_proxy(url, timeout, proxy):
+    """One curl attempt through the proxy. curl handles the proxy's basic
+    auth and the system trust store; --fail turns HTTP errors into a non-zero
+    exit. The proxy URL carries credentials — never log it."""
+    p = subprocess.run(
+        ["curl", "-sSf", "-x", proxy, "--max-time", str(timeout),
+         "-A", UA,
+         "-H", "Accept: text/html,application/xhtml+xml",
+         "-H", "Accept-Language: en-AU,en;q=0.9",
+         url],
+        capture_output=True, text=True)
+    if p.returncode != 0:
+        raise RuntimeError(f"proxy fetch failed for {url} (curl exit {p.returncode})")
+    print(f"[proxy] {url} fetched via proxy")
+    return p.stdout
+
+
+def _fetch_direct(url, timeout=TIMEOUT):
+    """GET a URL directly, return decoded HTML. Raises on failure after retries."""
     global _CTX
     contexts = [_CTX] if _CTX is not None else list(_iter_ssl_contexts())
     last_err = None

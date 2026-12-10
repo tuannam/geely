@@ -79,6 +79,10 @@ jobs:
 
       - name: Scrape dealer sites and build table
         if: steps.gate.outputs.run == 'true'
+        env:
+          # AU proxy used as a fallback when a dealer WAF 403s the runner
+          # (South Yarra / Footscray). Empty when the secret is unset.
+          AU_HTTP_PROXY: ${{ secrets.AU_HTTP_PROXY }}
         run: |
           mkdir -p _site
           # Static viewer (fetches data.json, renders table + colour filter)
